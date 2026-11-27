@@ -31,12 +31,4 @@ export class LibroService {
         return this.http.get<Libro>(`${API_URL}/libros/${id}`);
     }
 
-    // Descontar la copia
-    descontarCopia(idADescontar:number):Observable<void> {
-        this.libros = this.libros.map((l) => 
-            l.id === idADescontar ? {...l, copiasDisponibles: l.copiasDisponibles -1 }:l,
-        )
-        return of(undefined);
-    }
-
 }

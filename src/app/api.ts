@@ -1,1 +1,3 @@
-export const API_URL = 'http://localhost:8081/api';
+import { environment } from "../environments/environment.development";
+
+export const API_URL = environment.apiUrl;

@@ -1,0 +1,10 @@
+# Como netlify genera nuestro proyecto
+[build]
+    command = "npm run build"
+    publish = "dist/g2_bibliocampus/browser"
+[build.environment]
+    NODE_VERSION="24"
+[[redirects]]
+    from = "/*"
+    to = "/index.html"
+    status = 200
