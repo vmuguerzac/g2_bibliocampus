@@ -1,14 +1,11 @@
 import { inject, Service } from '@angular/core';
-import { Libro } from '../modelos/libro';
-import { LIBROS } from '../datos/libros';
+import { Libro, LibroDatos } from '../modelos/libro';
 import { delay, Observable, of } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import {API_URL} from '../api';
 
 @Service() // Tambien aparece como @Injectable({ providedIn: 'root' })
 export class LibroService {
-    // Copia de trabajo de los libros
-    private libros:Libro[] = LIBROS.map((l)=>({...l}));
     private http = inject(HttpClient);
 
     constructor(){
@@ -29,6 +26,22 @@ export class LibroService {
 
     obtener(id:number):Observable<Libro>{
         return this.http.get<Libro>(`${API_URL}/libros/${id}`);
+    }
+
+    categorias(): Observable<string[]> {
+    return this.http.get<string[]>(`${API_URL}/libros/categorias`);
+    }
+
+    crear(datos: LibroDatos): Observable<Libro> {
+        return this.http.post<Libro>(`${API_URL}/libros`, datos);
+    }
+
+    actualizar(id: number, datos: LibroDatos): Observable<Libro> {
+        return this.http.put<Libro>(`${API_URL}/libros/${id}`, datos);
+    }
+
+    eliminar(id: number): Observable<void> {
+        return this.http.delete<void>(`${API_URL}/libros/${id}`);
     }
 
 }

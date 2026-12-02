@@ -7,3 +7,5 @@ export interface Libro {
     portadaUrl:string;
     copiasDisponibles:number;
 }
+
+export type LibroDatos = Omit<Libro, 'id'>;

@@ -1,15 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { LibroCard } from '../libro-card/libro-card';
 import { Libro } from '../../modelos/libro';
-import { LIBROS } from '../../datos/libros';
 import { LibroService } from '../../services/libro-service';
 import { PrestamoService } from '../../services/prestamo-service';
 import { HttpErrorResponse } from '@angular/common/http';
-
-interface Aviso {
-  tipo: 'ok' | 'error';
-  texto: string
-}
+import { Aviso } from '../../modelos/aviso';
 
 @Component({
   imports: [LibroCard],
@@ -35,13 +30,14 @@ export class LibroLista {
   
   private cargar():void {
     this.cargando.set(true);
+    this.error.set(false);
     this.libroService.listar(this.terminoBusqueda()).subscribe({
       next: (librosServidor) =>{
         this.libros.set(librosServidor);
         this.cargando.set(false);
       },
       error: () => {
-        this.error.set(false);
+        this.error.set(true);
         this.cargando.set(false);
       }
     });

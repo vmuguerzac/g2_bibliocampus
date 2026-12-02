@@ -258,3 +258,14 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .page-link:focus-visi
 /* ---- Pie de página ---- */
 .site-foot { background: #000; color: #d4d4cf; }
 .site-foot strong { color: var(--upn-yellow); }
+
+.page-head {
+    background: #f8b32b;
+    color: #000;
+}
+
+.page-head h1 {
+    font-size: 2.25em;
+    line-height: 1.1;
+    margin: 0;
+}

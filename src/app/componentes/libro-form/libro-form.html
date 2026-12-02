@@ -1,0 +1,63 @@
+<header class="page-head">
+    <div class="container py-5">
+        <p class="eyebrow mb-3">Panel bibliotecario</p>
+        <h1>{{ id === null ? 'Nuevo libro' : 'Editar libro' }}</h1>
+    </div>
+</header>
+
+<main class="container py-5" style="max-width: 720px">
+    @if (errorGeneral(); as texto) {
+        <div class="alert alert-danger" role="alert">{{ texto }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <div class="mb-3">
+            <label class="form-label" for="titulo">Título</label>
+            <input id="titulo" class="form-control" formControlName="titulo" [class.is-invalid]="mensaje('titulo')">
+            @if (mensaje('titulo'); as m) { <div class="invalid-feedback d-block">{{ m }}</div> }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="autor">Autor</label>
+            <input id="autor" class="form-control" formControlName="autor" [class.is-invalid]="mensaje('autor')">
+            @if (mensaje('autor'); as m) { <div class="invalid-feedback d-block">{{ m }}</div> }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="categoria">Categoría</label>
+            <input id="categoria" class="form-control" formControlName="categoria" list="lista-categorias"
+                   [class.is-invalid]="mensaje('categoria')">
+            <datalist id="lista-categorias">
+                @for (c of categorias(); track c) { <option [value]="c"></option> }
+            </datalist>
+            @if (mensaje('categoria'); as m) { <div class="invalid-feedback d-block">{{ m }}</div> }
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+                <label class="form-label" for="anio">Año</label>
+                <input id="anio" type="number" class="form-control" formControlName="anio" [class.is-invalid]="mensaje('anio')">
+                @if (mensaje('anio'); as m) { <div class="invalid-feedback d-block">{{ m }}</div> }
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label" for="copias">Copias disponibles</label>
+                <input id="copias" type="number" class="form-control" formControlName="copiasDisponibles"
+                       [class.is-invalid]="mensaje('copiasDisponibles')">
+                @if (mensaje('copiasDisponibles'); as m) { <div class="invalid-feedback d-block">{{ m }}</div> }
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label" for="portada">URL de la portada (opcional)</label>
+            <input id="portada" class="form-control" formControlName="portadaUrl" [class.is-invalid]="mensaje('portadaUrl')">
+            @if (mensaje('portadaUrl'); as m) { <div class="invalid-feedback d-block">{{ m }}</div> }
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary px-4" [disabled]="guardando()">
+                {{ guardando() ? 'Guardando…' : 'Guardar' }}
+            </button>
+            <a class="btn btn-outline-dark" routerLink="/admin">Cancelar</a>
+        </div>
+    </form>
+</main>

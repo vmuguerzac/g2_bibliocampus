@@ -1,26 +1,28 @@
 <nav class="navbar navbar-expand-md navbar-upn" aria-label="Principal">
     <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/libros">
             BiblioCampus
         </a>
         <ul class="navbar-nav me-auto flex-row gap-1 ms-4">
             <li class="nav-item">
-                <a class="nav-link is-active" href="#" aria-current="page">Catálogo</a>
+                <a class="nav-link" routerLink="/libros" routerLinkActive="is-active">Catálogo</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">Mis préstamos 
+                <!-- "Mis préstamos" no se construye: se conserva el contador como texto -->
+                <span class="nav-link">Préstamos activos
                     <span class="badge-count ms-1">{{prestamoService.activos()}}</span>
-                </a>
+                </span>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">Panel bibliotecario</a>
+                <a class="nav-link" routerLink="/admin" routerLinkActive="is-active">Panel bibliotecario</a>
             </li>
         </ul>
         <div class="d-flex align-items-center gap-3">
             <span class="text-white small fw-semibold">
-                {{ nombre }} <span class="role-tag ms-2">{{ rol }}</span>
+                {{nombre}}
+                <span class="role-tag ms-2">{{rol}}</span>
             </span>
-            <button type="button" class="btn btn-outline-light btn-sm px-3">Salir</button> 
+            <button type="button" class="btn btn-outline-light btn-sm px-3">Salir</button>
         </div>
     </div>
 </nav>

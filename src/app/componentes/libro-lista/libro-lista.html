@@ -30,10 +30,10 @@
 </header>
 <main class="container py-5">
     <h2 class="resultados mb-4">Mostrando: {{libros().length}} libros</h2>
-    @if(aviso(); as texto){
+    @if(aviso(); as a){
         <div class="alert alert-warning d-flex justify-content-between align-items-center"
             role="status">
-            <span>{{ texto }}</span>
+            <span>{{ a.texto }}</span>
             <button type="button" class="btn-close" aria-label="Cerrar"
                 (click)="aviso.set(null)"></button>
         </div>
